@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yaşama Tutun - Uyuşturucuya Hayır</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="ust-menu">
+        <div class="logo">YAŞAM</div>
+        <ul class="linkler">
+            <li><a href="#anasayfa">Anasayfa</a></li>
+            <li><a href="#gercekler">Gerçekler</a></li>
+            <li><a href="#destek">Destek Al</a></li>
+        </ul>
+    </nav>
+
+    <section id="anasayfa" class="giris-bolumu">
+        <div class="icerik">
+            <h1>Geleceğini Karartma</h1>
+            <p>Bağımlılık bir tercih değil, vazgeçilebilir bir hatadır. Kendine ve sevdiklerine bir şans ver.</p>
+            <button onclick="asagiKaydir()">Daha Fazla Bilgi</button>
+        </div>
+    </section>
+
+    <section id="gercekler" class="bilgi-bolumu">
+        <h2>Neden Uzak Durmalısın?</h2>
+        <div class="kart-container">
+            <div class="kart">
+                <h3>Fiziksel Yıkım</h3>
+                <p>Vücudun savunma mekanizmasını çökertir, organ yetmezliğine ve kalıcı hasarlara yol açar.</p>
+            </div>
+            <div class="kart">
+                <h3>Zihinsel Çöküş</h3>
+                <p>Düşünme yetisini kaybettirir, depresyon ve anksiyete gibi ağır psikolojik sorunlar yaratır.</p>
+            </div>
+            <div class="kart">
+                <h3>Sosyal İzolasyon</h3>
+                <p>Sevdiklerinle arana duvar örer, seni toplumdan ve hayallerinden koparır.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="destek" class="iletisim-bolumu">
+        <h2>Yalnız Değilsin</h2>
+        <form id="iletisimFormu" onsubmit="mesajGonder(event)">
+            <input type="text" id="isim" placeholder="Adınız (İsteğe Bağlı)" required>
+            <textarea id="mesaj" placeholder="Sormak istediklerin veya yardım talebin..." required></textarea>
+            <button type="submit">Gönder</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Yaşama Tutun Platformu - Sosyal Sorumluluk Projesi</p>
+    </footer>
+
+    <script>
+    
+        function asagiKaydir() {
+            const hedef = document.getElementById('gercekler');
+            if (hedef) {
+                hedef.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                console.log("Hedef bulunamadı");
+            }
+        }
+
+       
+        function mesajGonder(olay) {
+           
+            olay.preventDefault();
+            
+         
+            alert("Mesajınız başarıyla iletildi! Farkındalığınız için teşekkürler.");
+            
+           
+            document.getElementById('iletisimFormu').reset();
+        }
+    </script>
+
+</body>
+</html>
